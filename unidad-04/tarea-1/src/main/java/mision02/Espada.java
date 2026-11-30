@@ -1,5 +1,7 @@
 package mision02;
 
+import java.util.Objects;
+
 /**
  * Representa una espada del videojuego.
  *
@@ -66,6 +68,9 @@ public class Espada {
         this.danio = danio;
     }
 
+    /**
+     * Funcion que concatena los tres atributos y lo imprime.
+     */
     public void mostrarInformacion() {
         System.out.println(nombre + " - " + material + " - " + danio + " de daño");
     }
@@ -73,5 +78,23 @@ public class Espada {
     @Override
     public String toString() {
         return nombre + " - " + material + " - " + danio + " de daño";
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Espada espada = (Espada) object;
+
+        if (!this.nombre.equals(espada.getNombre())) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre);
     }
 }
