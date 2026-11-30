@@ -12,8 +12,23 @@ public class Ejercicio4 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 04: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        Monedero monedero1 = new Monedero("Shadow");
+        System.out.println("Inicial: " + monedero1.getMonedas());
+
+        monedero1.ganarMonedas(50);
+        System.out.println("Tras ganar: " + monedero1.getMonedas());
+
+        monedero1.gastarMonedas(80);
+        System.out.println("Tras comprar: " + monedero1.getMonedas());
+
+        monedero1.gastarMonedas(200);
+        monedero1.gastarMonedas(-50);
+        System.out.println("Final: " + monedero1.getMonedas());
+
+//        Monedero excepcion1 = new Monedero("");
+//        Monedero excepcion2 = new Monedero("     ");
+
+
     }
 }
