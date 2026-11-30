@@ -2,8 +2,9 @@ package mision02;
 
 /**
  * Programa de prueba de la misión 2.
- * @author Alumno
- * @version 1.0
+ *
+ * @author admugo
+ * @version 1.0.1
  */
 public class Ejercicio2 {
     /**

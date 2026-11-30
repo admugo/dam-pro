@@ -4,8 +4,9 @@ import java.util.Objects;
 
 /**
  * Representa un monedero del videojuego.
- * @author Alumno
- * @version 1.0
+ *
+ * @author admugo
+ * @version 1.0.1
  */
 public class Monedero {
     private String propietario;

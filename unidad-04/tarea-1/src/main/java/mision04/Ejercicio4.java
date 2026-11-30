@@ -2,8 +2,9 @@ package mision04;
 
 /**
  * Programa de prueba de la misión 4.
- * @author Alumno
- * @version 1.0
+ *
+ * @author admugo
+ * @version 1.0.1
  */
 public class Ejercicio4 {
     /**
@@ -29,6 +30,17 @@ public class Ejercicio4 {
 //        Monedero excepcion1 = new Monedero("");
 //        Monedero excepcion2 = new Monedero("     ");
 
+        System.out.println(monedero1);
+
+        Monedero monedero2 = new Monedero("Shadow");
+        Monedero monedero3 = new Monedero("Ghost");
+
+        System.out.println("Misma referencia: " + (monedero1 == monedero2));
+        System.out.println("Misma identidad: " + monedero1.equals(monedero2));
+        System.out.println("Identidad diferente: " + monedero1.equals(monedero3));
+        System.out.println("Comparación con null: " + monedero1.equals(null));
+        System.out.println("Comparación con otro tipo: " + monedero1.equals("Shadow"));
+        System.out.println("Mismo hash: " + (monedero1.hashCode() == monedero2.hashCode()));
 
     }
 }

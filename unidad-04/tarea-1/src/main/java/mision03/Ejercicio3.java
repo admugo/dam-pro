@@ -2,8 +2,9 @@ package mision03;
 
 /**
  * Programa de prueba de la misión 3.
- * @author Alumno
- * @version 1.0
+ *
+ * @author admugo
+ * @version 1.0.1
  */
 public class Ejercicio3 {
     /**
@@ -31,7 +32,7 @@ public class Ejercicio3 {
         Jugador jugador3 = new Jugador("Ghost");
 
         System.out.println("Misma referencia: " + (jugador1 == jugador2));
-        System.out.println("Misma referencia: " + jugador1.equals(jugador2));
+        System.out.println("Misma identidad: " + jugador1.equals(jugador2));
         System.out.println("Identidad diferente: " + jugador1.equals(jugador3));
         System.out.println("Comparación con null: " + jugador1.equals(null));
         System.out.println("Comparación con otro tipo: " + jugador1.equals("Shadow"));

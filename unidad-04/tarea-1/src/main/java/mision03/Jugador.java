@@ -4,8 +4,9 @@ import java.util.Objects;
 
 /**
  * Representa un jugador del videojuego.
- * @author Alumno
- * @version 1.0
+ *
+ * @author admugo
+ * @version 1.0.1
  */
 public class Jugador {
     String nombre;
