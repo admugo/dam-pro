@@ -1,29 +1,76 @@
 package ies.puerto.es.mision1;
 
+import java.util.Objects;
 
+/**
+ * Clase Kart.
+ *
+ * @author admugo
+ * @version 1.0.1
+ */
 public final class Kart {
     private final String id;
     private final String nombre;
     private int velocidad;
     private final int velocidadMaxima;
 
+    /**
+     * Constructor por defecto.
+     */
     public Kart() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        this("K-01", "Kart básico", 0, 80);
     }
 
+    /**
+     * Constructor con el identificador del kart.
+     * @param id String identificador unico del kart
+     * @throws IllegalArgumentException si el id es nulo o vacio
+     */
     public Kart(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "Kart básico", 0, 80);
     }
 
+    /**
+     * Constructor con todos las propiedades menos la velocidad.
+     *
+     * @param id String identificador del kart
+     * @param nombre String nombre del kart
+     * @param velocidadMaxima int velocidad maxima del kart
+     * @throws IllegalArgumentException si el id es nulo o vacio
+     */
     public Kart(String id, String nombre, int velocidadMaxima) {
         this(id, nombre, 0, velocidadMaxima);
     }
 
+    /**
+     * Constructor con todas las propiedades.
+     *
+     * @param id String identificador del kart
+     * @param nombre String nombre del kart
+     * @param velocidad int velocidad del kart
+     * @param velocidadMaxima int velocidad maxima del kart
+     * @throws IllegalArgumentException si el id es nulo o vacio
+     */
     public Kart(String id, String nombre, int velocidad, int velocidadMaxima) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()){
+            throw new IllegalArgumentException();
+        }
+        this.id = id.trim().toUpperCase();
+
+        if (nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre.trim().toUpperCase();
+
+        if (velocidadMaxima <= 0) {
+            throw new IllegalArgumentException();
+        }
+        this.velocidadMaxima = velocidadMaxima;
+
+        if (velocidad < 0 || velocidad > velocidadMaxima) {
+            throw new IllegalArgumentException();
+        }
+        this.velocidad = velocidad;
     }
 
     public void acelerar(int incremento) {
@@ -37,14 +84,19 @@ public final class Kart {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || otro.getClass() != getClass()) {
+            return false;
+        }
+        Kart kart = (Kart) otro;
+        if (!id.equals(kart.id)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
     public int hashCode() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hashCode(id);
     }
 
     @Override
