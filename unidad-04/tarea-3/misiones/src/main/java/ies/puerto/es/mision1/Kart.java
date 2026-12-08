@@ -1,6 +1,7 @@
 package ies.puerto.es.mision1;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Clase Kart.
@@ -18,7 +19,7 @@ public final class Kart {
      * Constructor por defecto.
      */
     public Kart() {
-        this("K-01", "Kart básico", 0, 80);
+        this("K-01"+ UUID.randomUUID().toString(), "Kart básico", 0, 80);
     }
 
     /**
@@ -49,18 +50,19 @@ public final class Kart {
      * @param nombre String nombre del kart
      * @param velocidad int velocidad del kart
      * @param velocidadMaxima int velocidad maxima del kart
-     * @throws IllegalArgumentException si el id es nulo o vacio
+     * @throws IllegalArgumentException si el id o nombre es nulo o vacio, la velocidad maxima igual o menor a cero o
+     * si la velocidad es mayor quee la maxima o menor que cero
      */
     public Kart(String id, String nombre, int velocidad, int velocidadMaxima) {
         if (id == null || id.isBlank()){
             throw new IllegalArgumentException();
         }
-        this.id = id.trim().toUpperCase();
+        this.id = id.trim();
 
         if (nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException();
         }
-        this.nombre = nombre.trim().toUpperCase();
+        this.nombre = nombre.trim();
 
         if (velocidadMaxima <= 0) {
             throw new IllegalArgumentException();
@@ -73,9 +75,20 @@ public final class Kart {
         this.velocidad = velocidad;
     }
 
+    /**
+     * Funcion que incrementa la velocidad del kart sin superar la maxima.
+     *
+     * @param incremento int cantidad a sumar a la velocidad
+     * @throws IllegalArgumentException si el incremento no es positivo
+     */
     public void acelerar(int incremento) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (incremento <= 0) {
+            throw new IllegalArgumentException();
+        }
+        velocidad += incremento;
+        if (velocidad > velocidadMaxima) {
+            velocidad = velocidadMaxima;
+        }
     }
 
     public int getVelocidad() {
@@ -101,7 +114,11 @@ public final class Kart {
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return "Kart{" +
+                "id='" + id + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", velocidad=" + velocidad +
+                ", velocidadMaxima=" + velocidadMaxima +
+                '}';
     }
 }
